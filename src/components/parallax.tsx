@@ -98,18 +98,22 @@ export function ParallaxBackdrop() {
 
   return (
     <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,#0f1b2d_0%,#0a0a0a_60%)]" />
+      <div className="absolute inset-0 bg-[#0b1020]" />
       <motion.div
         style={{ y: slow }}
-        className="absolute inset-0 opacity-[0.12] [background-image:linear-gradient(rgba(255,255,255,.6)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.6)_1px,transparent_1px)] [background-size:64px_64px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)] h-[140%]"
+        className="absolute inset-0 opacity-[0.07] [background-image:linear-gradient(rgba(255,255,255,.6)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.6)_1px,transparent_1px)] [background-size:64px_64px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)] h-[140%]"
       />
       <motion.div
         style={{ y: slow }}
-        className="absolute -left-40 top-[10%] h-[34rem] w-[34rem] rounded-full bg-accent/20 blur-[120px]"
+        className="absolute -left-40 top-[10%] h-[38rem] w-[38rem] rounded-full bg-accent/25 blur-[130px]"
+      />
+      <motion.div
+        style={{ y: slow }}
+        className="absolute right-[5%] top-[-8%] h-[34rem] w-[34rem] rounded-full bg-indigo-500/25 blur-[140px]"
       />
       <motion.div
         style={{ y: mid }}
-        className="absolute -right-48 top-[60%] h-[40rem] w-[40rem] rounded-full bg-fuchsia-500/10 blur-[140px]"
+        className="absolute -right-48 top-[60%] h-[42rem] w-[42rem] rounded-full bg-fuchsia-500/20 blur-[150px]"
       />
     </div>
   );

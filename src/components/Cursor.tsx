@@ -7,7 +7,7 @@ const INTERACTIVE = "a, button, [role='button'], input, textarea, select, summar
 
 /**
  * Soft cursor feel: a small dot, a lagging ring that grows over interactive
- * elements, a click pulse and a very faint spotlight. The native cursor stays
+ * elements, a click pulse and a . The native cursor stays
  * visible, so nothing about navigation changes. Disabled on touch / reduced motion.
  */
 export default function Cursor() {
@@ -21,8 +21,6 @@ export default function Cursor() {
   const y = useMotionValue(-100);
   const rx = useSpring(x, { stiffness: 260, damping: 26, mass: 0.4 });
   const ry = useSpring(y, { stiffness: 260, damping: 26, mass: 0.4 });
-  const gx = useSpring(x, { stiffness: 60, damping: 20 });
-  const gy = useSpring(y, { stiffness: 60, damping: 20 });
 
   useEffect(() => {
     if (reduce) return;
@@ -71,34 +69,30 @@ export default function Cursor() {
   return (
     <div aria-hidden className="pointer-events-none fixed inset-0 z-[90]">
       <motion.div
-        style={{ x: gx, y: gy }}
-        className="absolute left-0 top-0 -ml-[260px] -mt-[260px] h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(56,152,236,0.09),transparent_65%)]"
-      />
-      <motion.div
         style={{ x: rx, y: ry }}
         className="absolute left-0 top-0"
       >
         <motion.div
           animate={{
-            scale: down ? 0.8 : hover ? 1.9 : 1,
-            backgroundColor: hover ? "rgba(56,152,236,0.18)" : "rgba(56,152,236,0)",
+            scale: down ? 0.85 : hover ? 1.6 : 1,
+            backgroundColor: hover ? "rgba(56,152,236,0.12)" : "rgba(56,152,236,0)",
           }}
           transition={{ type: "spring", stiffness: 300, damping: 22 }}
-          className="-ml-[18px] -mt-[18px] h-9 w-9 rounded-full border border-accent/70"
+          className="-ml-[10px] -mt-[10px] h-5 w-5 rounded-full border border-accent/60"
         />
       </motion.div>
       <motion.div
         style={{ x, y }}
-        className="absolute left-0 top-0 -ml-[3px] -mt-[3px] h-[6px] w-[6px] rounded-full bg-accent"
+        className="absolute left-0 top-0 -ml-[2px] -mt-[2px] h-[4px] w-[4px] rounded-full bg-accent"
       />
       {pulses.map((p) => (
         <motion.span
           key={p.id}
           initial={{ scale: 0.3, opacity: 0.7 }}
-          animate={{ scale: 2.6, opacity: 0 }}
+          animate={{ scale: 2.2, opacity: 0 }}
           transition={{ duration: 0.55, ease: "easeOut" }}
-          style={{ left: p.x - 20, top: p.y - 20 }}
-          className="absolute h-10 w-10 rounded-full border border-accent"
+          style={{ left: p.x - 12, top: p.y - 12 }}
+          className="absolute h-6 w-6 rounded-full border border-accent"
         />
       ))}
     </div>

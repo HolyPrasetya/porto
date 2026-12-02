@@ -39,7 +39,7 @@ const layers = [
   { d: ridge(3, 70, 190), fill: "#2a2f66", speed: 0.38, h: "h-[46%]" },
   { d: ridge(7, 60, 210), fill: "#1f2554", speed: 0.26, h: "h-[38%]" },
   { d: ridge(11, 50, 230), fill: "#151a3e", speed: 0.15, h: "h-[30%]" },
-  { d: ridge(19, 40, 250), fill: "#0a0a0a", speed: 0.06, h: "h-[22%]" },
+  { d: ridge(19, 40, 250), fill: "#0b1020", speed: 0.06, h: "h-[22%]" },
 ];
 
 export default function Hero() {
@@ -59,13 +59,13 @@ export default function Hero() {
     reduce ? 1 : Math.max(0, 1 - v / 520),
   );
   const photoY = useTransform(scrollY, (v) => v * 0.1 * k);
-  const veil = useTransform(scrollY, (v) => Math.min(0.85, (v / 700) * 1.1));
+  const veil = useTransform(scrollY, (v) => Math.min(0.4, (v / 700) * 0.5));
   const hint = useTransform(scrollY, (v) => Math.max(0, 0.85 - v / 200));
 
   return (
     <>
       <ScrollProgress />
-      <section className="relative h-[max(100svh,680px)] overflow-hidden bg-gradient-to-b from-[#0a0a0a] via-[#1b2250] to-[#4a3578] text-foreground">
+      <section className="relative h-[max(100svh,680px)] overflow-hidden bg-gradient-to-b from-[#0b1020] via-[#1b2250] to-[#4a3578] text-foreground">
         {/* stars */}
         <div
           aria-hidden
@@ -89,7 +89,7 @@ export default function Hero() {
         <motion.div
           aria-hidden
           style={{ opacity: veil }}
-          className="pointer-events-none absolute inset-0 bg-background"
+          className="pointer-events-none absolute inset-0 bg-[#0b1020]"
         />
 
         <div className="relative z-10 mx-auto grid h-full w-full max-w-6xl items-center gap-12 px-6 pb-24 pt-28 lg:grid-cols-[1.1fr_0.9fr]">
