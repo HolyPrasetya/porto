@@ -1,28 +1,30 @@
 import type { Metadata } from "next";
+import { Inter, JetBrains_Mono, Manrope } from "next/font/google";
 import "./globals.css";
-import Loader from "@/components/Loader";
-import Cursor from "@/components/Cursor";
+import Loader from "@/components/layout/Loader";
+import CustomCursor from "@/components/motion/CustomCursor";
+import ScrollProgress from "@/components/layout/ScrollProgress";
+
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" });
+const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "Holpras — Portfolio",
-  description: "Personal portfolio of Holpras",
+  title: "Holy's Portfolio — iOS Developer · Product Thinker · Designer",
+  description:
+    "Building meaningful digital products through iOS engineering, product thinking, and human-centered design.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className="h-full antialiased">
-      <head>
-        <link
-          rel="stylesheet"
-          href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,800,900&display=swap"
-        />
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
-        />
-      </head>
-      <body className="min-h-full flex flex-col font-sans"><Loader />
-        <Cursor />
+    <html
+      lang="en"
+      className={`${inter.variable} ${manrope.variable} ${mono.variable} h-full antialiased`}
+    >
+      <body className="flex min-h-full flex-col font-sans">
+        <Loader />
+        <CustomCursor />
+        <ScrollProgress />
         {children}
       </body>
     </html>

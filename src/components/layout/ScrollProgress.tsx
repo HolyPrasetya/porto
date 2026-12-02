@@ -1,0 +1,15 @@
+"use client";
+
+import { motion, useScroll, useSpring } from "framer-motion";
+
+export default function ScrollProgress() {
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 220, damping: 40, mass: 0.3, restDelta: 0.0005 });
+  return (
+    <motion.div
+      aria-hidden
+      style={{ scaleX, background: "var(--accent)" }}
+      className="ax fixed inset-x-0 top-0 z-[60] h-[2px] origin-left"
+    />
+  );
+}
