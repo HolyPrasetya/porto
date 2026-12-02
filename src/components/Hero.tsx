@@ -121,8 +121,8 @@ export default function Hero() {
               transition={{ duration: 0.6, delay: 0.25 }}
               className="mt-6 max-w-md text-lg text-white/80"
             >
-              Building AR, AI and real-time iOS experiences — and coaching
-              taekwondo athletes on the side.
+              Building meaningful digital products through iOS engineering,
+              product thinking, and human-centered design.
             </motion.p>
             <motion.div
               initial={{ opacity: 0, y: 16 }}

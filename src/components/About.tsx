@@ -15,15 +15,36 @@ const softSkills = [
   "Adaptability",
 ];
 
-const hardSkills = [
-  "iOS Development (Swift, SwiftUI, ARKit, RealityKit, RoomPlan, MapKit, Wi-Fi Aware)",
-  "Programming (C, Python, MySQL)",
-  "Android Development (Flutter, Android Studio)",
-  "Web Development (HTML5, CSS)",
-  "Game Dev (Unity, C#)",
-  "Machine Learning & Computer Vision (CNN, DINO-ViT, Grad-CAM++)",
-  "Design (Figma, Sketch, Photoshop, Premiere Pro)",
-  "Product & Project Mgmt (PRD, Jira, Confluence, Miro, Kanban)",
+const skillGroups = [
+  {
+    title: "Core",
+    items: [
+      "Swift & SwiftUI",
+      "ARKit, RealityKit, RoomPlan",
+      "MapKit, App Intents",
+      "Multipeer Connectivity, Wi-Fi Aware, WebRTC",
+      "Xcode, GitHub",
+    ],
+  },
+  {
+    title: "Product & Design",
+    items: [
+      "Product requirements (PRD)",
+      "UI/UX design (Figma, Sketch)",
+      "Agile: Jira, Confluence, Miro, Kanban",
+      "Sprint planning & product pitching",
+    ],
+  },
+  {
+    title: "Additional Technologies",
+    items: [
+      "Python, C, MySQL",
+      "Machine learning (CNN, DINO-ViT, Grad-CAM++)",
+      "Flutter & Android Studio",
+      "Unity (C#)",
+      "Web basics (HTML, CSS, JavaScript, React)",
+    ],
+  },
 ];
 
 // Ordered from most to least used.
@@ -52,9 +73,20 @@ const stats = [
 ];
 
 const education = [
-  { school: "SMP PL Bintang Laut Surakarta", logo: "/images/education/smp-bintang-laut.png" },
-  { school: "SMA Regina Pacis Surakarta", logo: "/images/education/sma-regina-pacis.png" },
-  { school: "BINUS University @Semarang", logo: "/images/education/binus.png" },
+  {
+    school: "SMP PL Bintang Laut Surakarta",
+    logo: "/images/education/smp-bintang-laut.png",
+  },
+  {
+    school: "SMA Regina Pacis Surakarta",
+    logo: "/images/education/sma-regina-pacis.png",
+  },
+  {
+    school: "BINUS University @Semarang",
+    logo: "/images/education/binus.png",
+    detail: "B.Sc. Computer Science · GPA 3.60/4.00",
+    period: "Sep 2023 – Sep 2027 (expected) · Final-year student",
+  },
 ];
 
 export default function About() {
@@ -82,18 +114,22 @@ export default function About() {
               Hi, I&apos;m Ignasius Holy Prasetya.
             </h2>
             <p className="mt-6 max-w-2xl text-muted text-lg leading-relaxed">
-              People usually call me Holy. I&apos;m a 20-year-old Computer
-              Science undergraduate at Bina Nusantara University with a deep
-              passion for technology, innovation, and continuous growth. I
-              thrive in dynamic and collaborative environments, always eager
-              to contribute, learn, and adapt.
+              I&apos;m a 21-year-old Computer Science undergraduate at BINUS
+              University with a strong interest in building meaningful digital
+              products at the intersection of technology, design, and
+              innovation.
             </p>
             <p className="mt-4 max-w-2xl text-muted text-lg leading-relaxed">
-              With a strong foundation in software development and a
-              proactive mindset, I enjoy working on meaningful projects that
-              combine creativity and problem-solving. I actively engage in
-              organizational activities, valuing teamwork and communication
-              as key drivers of success.
+              My experience spans iOS development, product management, UI/UX
+              design, and applied research. Through projects ranging from
+              AR-powered applications to real-time communication systems, I
+              enjoy turning complex problems into practical, user-centered
+              solutions.
+            </p>
+            <p className="mt-4 max-w-2xl text-muted text-lg leading-relaxed">
+              Beyond technology, my journey in Taekwondo has shaped my
+              discipline, leadership, and commitment to continuous
+              improvement.
             </p>
           </motion.div>
 
@@ -161,47 +197,59 @@ export default function About() {
         </motion.div>
 
         {/* Skills */}
-        <div className="mt-16 grid sm:grid-cols-2 gap-12">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.5 }}
-          >
-            <h3 className="font-bold uppercase tracking-wide text-sm mb-4">
-              Soft Skills
-            </h3>
-            <div className="flex flex-wrap gap-2">
-              {softSkills.map((skill) => (
-                <span
-                  key={skill}
-                  className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-sm text-muted"
-                >
-                  {skill}
-                </span>
-              ))}
-            </div>
-          </motion.div>
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.5 }}
+          className="mt-16"
+        >
+          <h3 className="font-bold uppercase tracking-wide text-sm mb-6">
+            Technical Skills
+          </h3>
+          <div className="grid gap-6 md:grid-cols-3">
+            {skillGroups.map((group, i) => (
+              <div
+                key={group.title}
+                className={`rounded-2xl border bg-white/[0.03] p-6 ${
+                  i === 0 ? "border-accent/40" : "border-white/10"
+                }`}
+              >
+                <h4 className="font-bold text-foreground">{group.title}</h4>
+                <ul className="mt-4 space-y-2 text-muted">
+                  {group.items.map((item) => (
+                    <li key={item} className="flex gap-2">
+                      <span className="text-accent">•</span>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.5, delay: 0.05 }}
-          >
-            <h3 className="font-bold uppercase tracking-wide text-sm mb-4">
-              Hard Skills
-            </h3>
-            <ul className="space-y-2 text-muted">
-              {hardSkills.map((skill) => (
-                <li key={skill} className="flex gap-2">
-                  <span className="text-accent">•</span>
-                  {skill}
-                </li>
-              ))}
-            </ul>
-          </motion.div>
-        </div>
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.5 }}
+          className="mt-12"
+        >
+          <h3 className="font-bold uppercase tracking-wide text-sm mb-4">
+            Soft Skills
+          </h3>
+          <div className="flex flex-wrap gap-2">
+            {softSkills.map((skill) => (
+              <span
+                key={skill}
+                className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-sm text-muted"
+              >
+                {skill}
+              </span>
+            ))}
+          </div>
+        </motion.div>
 
         {/* Tools */}
         <motion.div
@@ -262,7 +310,15 @@ export default function About() {
                     className="object-contain p-1"
                   />
                 </span>
-                {step.school}
+                <span className="flex flex-col">
+                  <span>{step.school}</span>
+                  {"detail" in step && (
+                    <span className="text-sm text-foreground/80">{step.detail}</span>
+                  )}
+                  {"period" in step && (
+                    <span className="text-xs text-accent">{step.period}</span>
+                  )}
+                </span>
               </li>
             ))}
           </ol>

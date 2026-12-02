@@ -9,6 +9,7 @@ type Project = {
   description: string;
   image?: string;
   gradient?: string;
+  scope?: string;
   link?: { label: string; href: string };
   contain?: string; // background class; shows the whole image uncropped
   imagePosition?: string;
@@ -17,6 +18,7 @@ type Project = {
 const projects: Project[] = [
   {
     title: "Huni — 2D/3D Home Survey",
+    scope: "Team project",
     role: "iOS Developer & Product Manager",
     description:
       "A home survey and visualization app using RoomPlan (AR) to scan and map rooms. Published on the App Store as my first production iOS application.",
@@ -28,9 +30,10 @@ const projects: Project[] = [
   },
   {
     title: "STRIDE — Motorcycle Touring",
-    role: "iOS Developer",
+    scope: "Team project",
+    role: "UI/UX Designer & Tech Engineer",
     description:
-      "A touring app with real-time rider position tracking, shared navigation, voice communication and crash detection. Built with Swift, Go, MapKit, App Intents, WebRTC, and Wi-Fi Aware for offline communication.",
+      "Designed the UI/UX and built core iOS features of a touring app for riding groups: real-time rider tracking, shared navigation, voice communication, and crash detection. Built with Swift, Go, MapKit, App Intents, WebRTC, and Wi-Fi Aware for offline communication.",
     image: "/images/work/Stride.png",
     contain: "bg-[#0b1220]",
     link: {
@@ -40,13 +43,15 @@ const projects: Project[] = [
   },
   {
     title: "STROOM",
+    scope: "Team project",
     role: "Tech Lead",
     description:
-      "An AR-based educational app that teaches kids basic electricity through an interactive car-repair experience. Led the technical direction and architecture (SwiftUI, ARKit, RealityKit, hybrid MVVM + ECS) — building core AR interactions, circuit building/validation, real-time lighting simulation, and persistent learning progress.",
+      "An AR learning app built with CK Education that teaches kids electricity through car lighting systems. As Tech Lead, I set the technical direction (SwiftUI, ARKit, RealityKit) and built core AR interactions and circuit validation.",
     image: "/images/work/STROOM.jpg",
   },
   {
     title: "Soulace",
+    scope: "Team project",
     role: "Tech Lead",
     description:
       "A social yoga app connecting people through video calls, group management, and real-time interaction. Implemented modern iOS practices including MVVM architecture with Agora and Firebase integration.",
@@ -55,6 +60,7 @@ const projects: Project[] = [
   },
   {
     title: "Soulace — Alternate Version",
+    scope: "Team project",
     role: "UI/UX Designer",
     description:
       "A mindful yoga and stretching app that helps users relieve body tension through guided sessions. Designed the complete user flow, from body-tension mapping to session playback and completion feedback.",
@@ -63,6 +69,7 @@ const projects: Project[] = [
   },
   {
     title: "SiJak — Digital Taekwondo Scoring",
+    scope: "Team project",
     role: "Product Manager",
     description:
       "A digital sparring scoring system. As Product Manager, I wrote the PRD and MVP demo, translating the judging workflow into a Mac operator interface and three iPhone judge consoles connected via Multipeer Connectivity with Room ID and QR-code pairing.",
@@ -71,6 +78,7 @@ const projects: Project[] = [
   },
   {
     title: "Sync or Sink",
+    scope: "Individual project",
     role: "Individual Project",
     description:
       "A multiplayer interactive game focused on collaboration and real-time gameplay experience between two players.",
@@ -117,11 +125,30 @@ export default function WorkExperience() {
           transition={{ duration: 0.5, delay: 0.15 }}
           className="mt-6 max-w-3xl text-muted text-lg leading-relaxed"
         >
-          Junior iOS Developer (Mar 2026 – Present). Developed 6+ iOS application projects using SwiftUI and Apple
-          development frameworks, working in an Apple-style agile environment
-          — daily stand-ups, weekly sprints, prototyping, testing, and
-          presentations.
+          Junior iOS Developer (Mar 2026 – Present). Through an Apple-style
+          agile program, I&apos;ve learned to take products from problem
+          discovery to implementation: writing product requirements, designing
+          the experience, and building and shipping on iOS.
         </motion.p>
+
+        <motion.ul
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.5 }}
+          className="mt-8 grid gap-4 sm:grid-cols-3"
+        >
+          {[
+            ["iOS Engineering", "SwiftUI, ARKit, RealityKit, RoomPlan, MapKit"],
+            ["Product Management", "PRDs, MVP scoping, sprint planning, pitching"],
+            ["UI/UX Design", "User flows and interfaces in Figma"],
+          ].map(([title, text]) => (
+            <li key={title} className="rounded-xl border border-white/10 bg-white/[0.03] p-4">
+              <p className="font-bold">{title}</p>
+              <p className="mt-1 text-sm text-muted">{text}</p>
+            </li>
+          ))}
+        </motion.ul>
 
         <div className="grid sm:grid-cols-2 gap-6 mt-12">
           {projects.map((project, i) => (
@@ -151,7 +178,10 @@ export default function WorkExperience() {
               </div>
               <div className="p-6">
                 <h3 className="text-xl font-bold">{project.title}</h3>
-                <p className="text-sm text-accent mt-1">{project.role}</p>
+                <p className="text-sm text-accent mt-1">
+                  {project.role}
+                  {project.scope && <span className="text-muted"> · {project.scope}</span>}
+                </p>
                 <p className="mt-3 text-muted leading-relaxed">
                   {project.description}
                 </p>
