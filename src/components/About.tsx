@@ -84,8 +84,8 @@ const education = [
   {
     school: "BINUS University @Semarang",
     logo: "/images/education/binus.png",
-    detail: "B.Sc. Computer Science · GPA 3.60/4.00",
-    period: "Sep 2023 – Sep 2027 (expected) · Final-year student",
+    detail: "Computer Science · GPA 3.60/4.00",
+    period: "Aug 2023 – Aug 2027 · Final-year student",
   },
 ];
 
@@ -208,12 +208,10 @@ export default function About() {
             Technical Skills
           </h3>
           <div className="grid gap-6 md:grid-cols-3">
-            {skillGroups.map((group, i) => (
+            {skillGroups.map((group) => (
               <div
                 key={group.title}
-                className={`rounded-2xl border bg-white/[0.03] p-6 ${
-                  i === 0 ? "border-accent/40" : "border-white/10"
-                }`}
+                className="rounded-2xl border border-white/10 bg-white/[0.03] p-6"
               >
                 <h4 className="font-bold text-foreground">{group.title}</h4>
                 <ul className="mt-4 space-y-2 text-muted">
