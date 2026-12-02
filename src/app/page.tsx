@@ -4,7 +4,6 @@ import Projects from "@/components/Projects";
 import Achievements from "@/components/Achievements";
 import WorkExperience from "@/components/WorkExperience";
 import Organization from "@/components/Organization";
-import Gallery from "@/components/Gallery";
 import Testimonials from "@/components/Testimonials";
 import Contact from "@/components/Contact";
 // import SpiderCompanion from "@/components/SpiderCompanion";
@@ -20,11 +19,10 @@ export default function HomePage() {
         <Hero />
         <RouteLine>
         <About />
+        <WorkExperience />
         <Projects />
         <Achievements />
-        <WorkExperience />
         <Organization />
-        <Gallery />
         <Testimonials />
         <Contact />
         </RouteLine>

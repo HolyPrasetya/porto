@@ -9,6 +9,7 @@ type Project = {
   description: string;
   image?: string;
   gradient?: string;
+  link?: { label: string; href: string };
   contain?: string; // background class; shows the whole image uncropped
   imagePosition?: string;
 };
@@ -20,6 +21,22 @@ const projects: Project[] = [
     description:
       "A home survey and visualization app using RoomPlan (AR) to scan and map rooms. Published on the App Store as my first production iOS application.",
     image: "/images/work/HuniAppStore.png",
+    link: {
+      label: "View on App Store",
+      href: "https://apps.apple.com/id/app/huni-2d-3d-home-survey/id6792491140",
+    },
+  },
+  {
+    title: "STRIDE — Motorcycle Touring",
+    role: "iOS Developer",
+    description:
+      "A touring app with real-time rider position tracking, shared navigation, voice communication and crash detection. Built with Swift, Go, MapKit, App Intents, WebRTC, and Wi-Fi Aware for offline communication.",
+    image: "/images/work/Stride.png",
+    contain: "bg-[#0b1220]",
+    link: {
+      label: "View on App Store",
+      href: "https://apps.apple.com/id/app/stride-touring-app/id6835531980",
+    },
   },
   {
     title: "STROOM",
@@ -51,14 +68,6 @@ const projects: Project[] = [
       "A digital sparring scoring system. As Product Manager, I wrote the PRD and MVP demo, translating the judging workflow into a Mac operator interface and three iPhone judge consoles connected via Multipeer Connectivity with Room ID and QR-code pairing.",
     image: "/images/work/SiJak.png",
     contain: "bg-[#2a1250]",
-  },
-  {
-    title: "STRIDE — Motorcycle Touring",
-    role: "iOS Developer",
-    description:
-      "A touring app with real-time rider position tracking, shared navigation, voice communication and crash detection. Built with Swift, Go, MapKit, App Intents, WebRTC, and Wi-Fi Aware for offline communication.",
-    image: "/images/work/Stride.png",
-    contain: "bg-[#0b1220]",
   },
   {
     title: "Sync or Sink",
@@ -108,7 +117,7 @@ export default function WorkExperience() {
           transition={{ duration: 0.5, delay: 0.15 }}
           className="mt-6 max-w-3xl text-muted text-lg leading-relaxed"
         >
-          Junior iOS Developer (Mar 2026 – Present). Developed 5+ iOS application projects using SwiftUI and Apple
+          Junior iOS Developer (Mar 2026 – Present). Developed 6+ iOS application projects using SwiftUI and Apple
           development frameworks, working in an Apple-style agile environment
           — daily stand-ups, weekly sprints, prototyping, testing, and
           presentations.
@@ -146,6 +155,16 @@ export default function WorkExperience() {
                 <p className="mt-3 text-muted leading-relaxed">
                   {project.description}
                 </p>
+                {project.link && (
+                  <a
+                    href={project.link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-4 inline-block text-sm font-semibold text-accent hover:underline"
+                  >
+                    {project.link.label} →
+                  </a>
+                )}
               </div>
             </motion.div>
           ))}

@@ -32,12 +32,49 @@ export default function Contact() {
           href="mailto:ignasius.prasetya@binus.ac.id"
           className="inline-block mt-8 rounded-full bg-accent text-white font-semibold px-6 py-3 hover:brightness-110 transition"
         >
-          Say hello
+          Contact me
         </motion.a>
       </div>
 
-      <footer className="mt-32 text-center text-sm text-muted space-y-1">
-        <p>&copy; {new Date().getFullYear()} Holpras. All rights reserved.</p>
+      <footer className="mx-auto mt-32 max-w-6xl border-t border-white/10 px-6 pt-10 text-sm text-muted">
+        <div className="flex flex-col items-center gap-6 sm:flex-row sm:justify-between">
+          <p className="font-bold text-foreground">Holy&apos;s Portfolio</p>
+          <ul className="flex flex-col items-center gap-3 sm:flex-row sm:gap-8">
+            <li>
+              <a
+                href="https://wa.me/6285740876868"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition-colors hover:text-foreground"
+              >
+                <span className="text-foreground/60">WhatsApp: </span>+6285740876868
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://www.instagram.com/holyprasetya_/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition-colors hover:text-foreground"
+              >
+                <span className="text-foreground/60">Instagram: </span>@holyprasetya_
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://www.linkedin.com/in/ignasius-holy-prasetya/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition-colors hover:text-foreground"
+              >
+                <span className="text-foreground/60">LinkedIn: </span>Ignasius Holy Prasetya
+              </a>
+            </li>
+          </ul>
+        </div>
+        <p className="mt-8 pb-8 text-center text-xs">
+          &copy; {new Date().getFullYear()} Holpras. All rights reserved.
+        </p>
       </footer>
     </section>
   );

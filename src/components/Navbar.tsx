@@ -5,11 +5,10 @@ import Link from "next/link";
 
 const links = [
   { href: "#about", label: "About" },
+  { href: "#work-experience", label: "Work Experience" },
   { href: "#projects", label: "Projects" },
   { href: "#achievements", label: "Achievements" },
-  { href: "#work-experience", label: "Work Experience" },
   { href: "#organization", label: "Organization" },
-  { href: "#gallery", label: "Gallery" },
 ];
 
 export default function Navbar() {

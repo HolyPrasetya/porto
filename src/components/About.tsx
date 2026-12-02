@@ -26,28 +26,29 @@ const hardSkills = [
   "Product & Project Mgmt (PRD, Jira, Confluence, Miro, Kanban)",
 ];
 
+// Ordered from most to least used.
 const tools = [
+  { name: "Xcode", logo: "/images/tools/Xcode.png" },
+  { name: "SwiftUI", logo: "/images/tools/swiftUI.png" },
+  { name: "Figma", logo: "/images/tools/figma.png" },
+  { name: "Python", logo: "/images/tools/python.png" },
   { name: "Flutter", logo: "/images/tools/flutter.png" },
   { name: "Android Studio", logo: "/images/tools/android-studio.png" },
+  { name: "Unity", logo: "/images/tools/unity.png" },
+  { name: "C", logo: "/images/tools/c-lang.png" },
+  { name: "MySQL", logo: "/images/tools/mysql.png" },
   { name: "React", logo: "/images/tools/react.png" },
-  { name: "Python", logo: "/images/tools/python.png" },
-  { name: "Figma", logo: "/images/tools/figma.png" },
+  { name: "JavaScript", logo: "/images/tools/javascript.png" },
   { name: "HTML5", logo: "/images/tools/html5.png" },
   { name: "CSS3", logo: "/images/tools/css3.png" },
-  { name: "JavaScript", logo: "/images/tools/javascript.png" },
-  { name: "MySQL", logo: "/images/tools/mysql.png" },
-  { name: "C", logo: "/images/tools/c-lang.png" },
-  { name: "Unity", logo: "/images/tools/unity.png" },
-  { name: "SwiftUI", logo: "/images/tools/swiftUI.png" },
-  { name: "Xcode", logo: "/images/tools/Xcode.png" },
   { name: "Sketch", logo: "/images/tools/sketch.webp" },
 ];
 
 const stats = [
-  { value: "5+", label: "iOS projects shipped" },
-  { value: "30+", label: "TaeKwonDo competitions" },
+  { value: "2", label: "Paper publications" },
+  { value: "6+", label: "iOS projects developed" },
   { value: "5+", label: "Academic competitions" },
-  { value: "1", label: "Paper publication" },
+  { value: "3.60", label: "GPA / 4.00" },
 ];
 
 const education = [
