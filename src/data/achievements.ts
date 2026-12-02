@@ -15,6 +15,7 @@ const ordered: Achievement[] = [
     distinction: "Published — IEEE Xplore",
     description:
       "Alzheimer’s Disease Stage Classification from MRI Scans Using DINO-ViT and Grad-CAM++ on the OASIS Dataset.",
+    image: "/images/achievements/icoris-paper.png",
     link: { label: "Read on IEEE Xplore", href: "https://ieeexplore.ieee.org/document/11769058" },
   },
   {
@@ -123,6 +124,10 @@ const latestYear = (y: string) => {
 
 // Newest year first. Array.sort is stable, so the importance order above
 // is preserved within the same year.
-export const achievements: Achievement[] = [...ordered].sort(
-  (a, b) => latestYear(b.year) - latestYear(a.year),
-);
+const byYear = [...ordered].sort((a, b) => latestYear(b.year) - latestYear(a.year));
+
+// BINUS Appreciation Day 2026 is pinned to the top.
+const pinned = byYear.find((x) => x.title === "BINUS Appreciation Day" && x.year === "2026");
+export const achievements: Achievement[] = pinned
+  ? [pinned, ...byYear.filter((x) => x !== pinned)]
+  : byYear;

@@ -12,7 +12,7 @@ export default function Testimonials() {
   return (
     <section id="testimonials" className="section border-t border-line">
       <div className="wrap">
-        <SectionHeader n="06" label="Words" title="In their words." />
+        <SectionHeader n="06" label="Hear Me Out" title={'What people say about "Holy"?'} />
 
         <figure className="mt-20 max-w-5xl">
           <Reveal>
