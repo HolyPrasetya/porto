@@ -111,6 +111,7 @@ export default function Projects() {
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.5, delay: (i % 2) * 0.1 }}
               whileHover={{ y: -6 }}
+              data-glow
               className="flex flex-col rounded-2xl border border-white/10 bg-white/[0.03] overflow-hidden hover:border-accent/50 transition-colors"
             >
               <div className="relative aspect-video">

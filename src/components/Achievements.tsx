@@ -8,7 +8,8 @@ type Achievement = {
   title: string;
   description: string;
   meta: string;
-  image: string;
+  image?: string;
+  link?: { label: string; href: string };
 };
 
 const achievements: Achievement[] = [
@@ -83,6 +84,16 @@ const achievements: Achievement[] = [
     image: "/images/achievements/BAIM.jpg",
   },
   {
+    title: "ICORIS 2026 — Published Paper",
+    description:
+      "Published research paper \u201cAlzheimer\u2019s Disease Stage Classification from MRI Scans Using DINO-ViT and Grad-CAM++ on the OASIS Dataset\u201d, using vision transformers and explainable AI for MRI-based classification.",
+    meta: "Published — IEEE Xplore",
+    link: {
+      label: "Read on IEEE Xplore",
+      href: "https://ieeexplore.ieee.org/document/11769058",
+    },
+  },
+  {
     title: "15 Years Journey of Taekwondo",
     description:
       "Practicing Taekwondo for over 15 years since early childhood — shaping me as an athlete, mentor, and coach assistant, instilling discipline, perseverance, and leadership.",
@@ -139,7 +150,18 @@ export default function Achievements() {
                 <p className="mt-1 text-muted leading-relaxed">
                   {item.description}
                 </p>
+                {item.link && (
+                  <a
+                    href={item.link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-2 inline-block text-sm font-semibold text-accent hover:underline"
+                  >
+                    {item.link.label} →
+                  </a>
+                )}
               </div>
+              {item.image ? (
               <button
                 type="button"
                 onClick={() => setLightbox(item)}
@@ -155,13 +177,24 @@ export default function Achievements() {
                 />
                 <span className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors" />
               </button>
+              ) : (
+                <a
+                  href={item.link?.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={item.title}
+                  className="flex aspect-[4/3] w-full sm:w-36 items-center justify-center justify-self-start sm:justify-self-end rounded-lg border border-white/10 bg-gradient-to-br from-sky-600/30 to-indigo-700/30 text-sm font-extrabold tracking-wide hover:border-accent/60 transition-colors"
+                >
+                  IEEE ↗
+                </a>
+              )}
             </motion.div>
           ))}
         </div>
       </div>
 
       <AnimatePresence>
-        {lightbox && (
+        {lightbox?.image && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}

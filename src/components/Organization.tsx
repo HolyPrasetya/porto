@@ -72,6 +72,7 @@ export default function Organization() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.5, delay: (i % 2) * 0.1 }}
+              data-glow
               className="rounded-2xl border border-white/10 bg-white/[0.03] overflow-hidden"
             >
               <div className="relative aspect-video">

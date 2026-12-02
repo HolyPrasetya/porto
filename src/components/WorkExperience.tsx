@@ -122,6 +122,7 @@ export default function WorkExperience() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.5, delay: (i % 2) * 0.1 }}
+              data-glow
               className="rounded-2xl border border-white/10 bg-white/[0.03] overflow-hidden"
             >
               <div className={`relative aspect-video ${project.image ? (project.contain ?? "bg-white") : "bg-gradient-to-br " + project.gradient}`}>

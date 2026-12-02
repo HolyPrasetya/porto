@@ -24,3 +24,20 @@ body {
   background: var(--accent);
   color: #ffffff;
 }
+
+/* Cursor-follow highlight on cards (no transform, so it never fights framer-motion) */
+[data-glow] { position: relative; }
+[data-glow]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s;
+  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(56, 152, 236, 0.14), transparent 60%);
+}
+[data-glow]:hover::after { opacity: 1; }
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
