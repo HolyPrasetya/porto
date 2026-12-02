@@ -38,7 +38,7 @@ export default function Contact() {
 
       <footer className="mx-auto mt-32 max-w-6xl border-t border-white/10 px-6 pt-10 text-sm text-muted">
         <div className="flex flex-col items-center gap-6 sm:flex-row sm:justify-between">
-          <p className="font-bold text-foreground">Holy&apos;s Portfolio</p>
+          <p className="font-bold text-foreground">Get to know Holy more</p>
           <ul className="flex flex-col items-center gap-3 sm:flex-row sm:gap-8">
             <li>
               <a
