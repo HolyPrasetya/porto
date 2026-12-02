@@ -35,7 +35,8 @@ function Row({
       ref={ref}
       onMouseEnter={() => canHover && onActivate(index)}
       onFocus={() => onActivate(index)}
-      className="relative border-b border-line"
+      onClick={() => onActivate(index)}
+      className="relative cursor-default border-b border-line"
     >
       <span
         aria-hidden
@@ -90,9 +91,9 @@ function Row({
 
 export default function Achievements() {
   const canHover = useCanHover();
-  const [activeIdx, setActive] = useState(0);
+  const [activeIdx, setActive] = useState<number | null>(null);
   const [lightbox, setLightbox] = useState<Achievement | null>(null);
-  const preview = achievements[activeIdx];
+  const preview = activeIdx === null ? null : achievements[activeIdx];
 
   useEffect(() => {
     if (!lightbox) return;
@@ -108,7 +109,7 @@ export default function Achievements() {
   return (
     <section id="achievements" className="section border-t border-line">
       <div className="wrap">
-        <SectionHeader n="04" label="Achievements" title="Selected milestones." />
+        <SectionHeader n="04" label="Personal Milestones" title="Achievements & Awards" />
 
         <div className="mt-20 grid gap-12 lg:grid-cols-12">
           {/* left: oversized count + hover preview (desktop) */}
@@ -117,19 +118,19 @@ export default function Achievements() {
               <p className="display text-[clamp(7rem,16vw,15rem)] leading-[0.85]">
                 <CountUp value={achievements.length} />
               </p>
-              <p className="meta mt-4">Milestones, publications and awards</p>
+              <p className="meta-lg mt-4">Total achievements</p>
 
-              <div className="relative mt-10 aspect-[4/3] max-w-md overflow-hidden rounded-sm bg-[var(--border)]">
+              <div className="relative mt-10 aspect-[4/3] max-w-md overflow-hidden rounded-sm border border-dashed border-line">
                 <AnimatePresence mode="wait">
-                  <motion.div
-                    key={activeIdx}
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.25 }}
-                    className="absolute inset-0"
-                  >
-                    {preview.image ? (
+                  {preview?.image ? (
+                    <motion.div
+                      key={activeIdx}
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.25 }}
+                      className="absolute inset-0 bg-[var(--border)]"
+                    >
                       <button
                         type="button"
                         onClick={() => setLightbox(preview)}
@@ -139,16 +140,21 @@ export default function Achievements() {
                       >
                         <Image src={preview.image} alt={preview.title} fill sizes="448px" className="object-contain" />
                       </button>
-                    ) : (
-                      <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-[var(--fg)] text-[var(--bg)]">
-                        <span className="display text-4xl">IEEE</span>
-                        <span className="meta !text-[var(--bg)]/70">Xplore</span>
-                      </div>
-                    )}
-                  </motion.div>
+                    </motion.div>
+                  ) : (
+                    <motion.p
+                      key="empty"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      className="meta absolute inset-0 flex items-center justify-center px-8 text-center"
+                    >
+                      {preview ? "Certificate not available. See the details on the right." : "Hover or select an achievement to preview its certificate"}
+                    </motion.p>
+                  )}
                 </AnimatePresence>
               </div>
-              <p className="meta mt-3">{preview.title}</p>
+              <p className="meta mt-3 h-4">{preview?.title}</p>
             </div>
           </aside>
 

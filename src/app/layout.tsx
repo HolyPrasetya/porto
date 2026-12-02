@@ -3,6 +3,7 @@ import { Inter, JetBrains_Mono, Manrope } from "next/font/google";
 import "./globals.css";
 import Loader from "@/components/layout/Loader";
 import CustomCursor from "@/components/motion/CustomCursor";
+import Backdrop from "@/components/layout/Backdrop";
 import ScrollProgress from "@/components/layout/ScrollProgress";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
@@ -24,6 +25,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col font-sans">
         <Loader />
         <CustomCursor />
+        <Backdrop />
         <ScrollProgress />
         {children}
       </body>

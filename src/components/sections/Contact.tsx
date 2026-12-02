@@ -6,6 +6,14 @@ import { Magnetic } from "@/components/motion/Parallax";
 
 const EMAIL = "ignasius.prasetya@binus.ac.id";
 
+const icons: Record<string, React.ReactNode> = {
+  Email: (<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" className="h-5 w-5"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3.5 7 8.5 6 8.5-6" strokeLinecap="round" strokeLinejoin="round" /></svg>),
+  LinkedIn: (<svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5"><path d="M6.94 5a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM3.2 8.75h3.5V21H3.2V8.75Zm6.2 0h3.35v1.68h.05c.47-.88 1.6-1.8 3.3-1.8 3.53 0 4.18 2.32 4.18 5.34V21h-3.5v-5.6c0-1.34-.02-3.06-1.87-3.06-1.87 0-2.16 1.46-2.16 2.96V21H9.4V8.75Z" /></svg>),
+  GitHub: (<svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z" /></svg>),
+  Instagram: (<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" className="h-5 w-5"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none" /></svg>),
+  WhatsApp: (<svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.9L2 22l5.2-1.5A9.9 9.9 0 1 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3.1.9.9-3-.2-.31a8.2 8.2 0 1 1 6.9 3.74Zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.22-.08-.39-.12-.55.12-.16.25-.63.8-.78.96-.14.17-.29.19-.53.06a6.7 6.7 0 0 1-1.97-1.22 7.4 7.4 0 0 1-1.36-1.69c-.14-.25-.02-.38.1-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.31-.22.25-.86.84-.86 2.05s.88 2.38 1 2.55c.12.16 1.73 2.64 4.2 3.7.59.26 1.05.41 1.4.52.59.19 1.13.16 1.55.1.47-.07 1.46-.6 1.66-1.17.2-.58.2-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z" /></svg>),
+};
+
 const socials = [
   { label: "Email", href: `mailto:${EMAIL}` },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/ignasius-holy-prasetya/" },
@@ -31,9 +39,9 @@ export default function Contact() {
     <section id="contact" className="section border-t border-line">
       <div className="wrap">
         <Reveal>
-          <p className="meta mb-8 flex items-center gap-4">
+          <p className="meta-lg mb-8 flex items-center gap-4">
             <span>07 / 07</span>
-            <span className="h-px w-10 bg-[var(--border)]" />
+            <span className="h-px w-12 bg-[var(--fg)]/25" />
             <span>Contact</span>
           </p>
         </Reveal>
@@ -88,7 +96,10 @@ export default function Contact() {
                   rel="noopener noreferrer"
                   className="group flex items-center justify-between px-1 py-6 sm:px-5"
                 >
-                  <span className="meta text-fg">{s.label}</span>
+                  <span className="flex items-center gap-3">
+                    {icons[s.label]}
+                    <span className="meta text-fg">{s.label}</span>
+                  </span>
                   <span
                     aria-hidden
                     className="transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
@@ -100,7 +111,6 @@ export default function Contact() {
             ))}
           </ul>
         </Reveal>
-        <p className="meta mt-6">WhatsApp +6285740876868 · Instagram @holyprasetya_</p>
       </div>
     </section>
   );

@@ -59,7 +59,7 @@ export function TextReveal({
         <span
           key={i}
           aria-hidden
-          className="inline-block overflow-hidden pb-[0.12em] align-bottom"
+          className="inline-block overflow-hidden pb-[0.22em] -mb-[0.22em] align-bottom"
         >
           <motion.span
             className="inline-block"

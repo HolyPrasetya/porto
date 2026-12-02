@@ -19,12 +19,6 @@ export default function Hero() {
 
   return (
     <section id="top" className="relative flex min-h-[100svh] flex-col overflow-hidden pt-24">
-      {/* slow ambient colour, transform/opacity only */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <div className="ambient-a absolute -left-[10%] top-[8%] h-[40rem] w-[40rem] rounded-full bg-[#9fc2b8]/35 blur-[120px]" />
-        <div className="ambient-b absolute -right-[8%] top-[30%] h-[36rem] w-[36rem] rounded-full bg-[#a9b9e8]/35 blur-[130px]" />
-      </div>
-
       <div className="wrap grid flex-1 items-center gap-12 pb-20 lg:grid-cols-12">
         <div className="lg:col-span-7">
           <motion.p {...fade(0.05)} className="meta mb-8">

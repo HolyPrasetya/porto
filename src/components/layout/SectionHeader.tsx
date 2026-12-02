@@ -14,9 +14,9 @@ export default function SectionHeader({
   return (
     <header className={className}>
       <Reveal>
-        <p className="meta mb-6 flex items-center gap-4">
+        <p className="meta-lg mb-6 flex items-center gap-4">
           <span>{n} / 07</span>
-          <span className="h-px w-10 bg-[var(--border)]" />
+          <span className="h-px w-12 bg-[var(--fg)]/25" />
           <span>{label}</span>
         </p>
       </Reveal>

@@ -4,7 +4,6 @@ import { useRef, useState } from "react";
 import Image from "next/image";
 import { motion, useInView } from "framer-motion";
 import SectionHeader from "@/components/layout/SectionHeader";
-import { Reveal } from "@/components/motion/Reveal";
 import { useCanHover } from "@/hooks/useActiveSection";
 import { organizations } from "@/data/organization";
 
@@ -20,8 +19,8 @@ export default function Organization() {
       <div className="wrap">
         <SectionHeader
           n="05"
-          label="Beyond the screen"
-          title="Beyond the screen, there's a different side of me."
+          label="Organization"
+          title="Organization Experience"
         />
 
         <div className="mt-20 grid gap-12 lg:grid-cols-12">
@@ -85,9 +84,6 @@ export default function Organization() {
             ))}
           </ol>
         </div>
-        <Reveal>
-          <p className="meta mt-10">Discipline, leadership and teamwork, learned off-screen.</p>
-        </Reveal>
       </div>
     </section>
   );

@@ -41,11 +41,4 @@ export const timeline: TimelineEntry[] = [
     body: "Where the product thinking started: 10+ interface design projects in Figma and Sketch, an AI plant-disease app, a 2D Unity game, and a first website built from scratch.",
     projects: ["leafspark", "crabs-last-haven", "diamondcut", "uiux"],
   },
-  {
-    id: "binus",
-    period: "Aug 2023 — Aug 2027",
-    title: "Computer Science",
-    org: "BINUS University @Semarang · GPA 3.60/4.00",
-    body: "Final-year student. Widia and Adaro Foundation scholarship awardee.",
-  },
 ];

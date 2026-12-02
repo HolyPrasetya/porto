@@ -3,7 +3,7 @@ const nav = [
   ["Experience", "#experience"],
   ["Projects", "#projects"],
   ["Achievements", "#achievements"],
-  ["Beyond", "#organization"],
+  ["Organization", "#organization"],
   ["Contact", "#contact"],
 ];
 

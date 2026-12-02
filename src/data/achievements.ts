@@ -8,7 +8,7 @@ export type Achievement = {
 };
 
 // Ordered by importance: publications, international, scholarships, competitions, Taekwondo.
-export const achievements: Achievement[] = [
+const ordered: Achievement[] = [
   {
     year: "2026",
     title: "ICORIS 2026",
@@ -114,3 +114,15 @@ export const achievements: Achievement[] = [
     image: "/images/achievements/15-years-taekwondo.jpg",
   },
 ];
+
+const latestYear = (y: string) => {
+  const m = y.match(/(?:19|20)\d{2}(?:[–-](\d{2}))?/g);
+  if (!m) return 0; // ongoing / no specific year goes last
+  return Math.max(...m.map((x) => parseInt(x.slice(0, 4), 10)));
+};
+
+// Newest year first. Array.sort is stable, so the importance order above
+// is preserved within the same year.
+export const achievements: Achievement[] = [...ordered].sort(
+  (a, b) => latestYear(b.year) - latestYear(a.year),
+);

@@ -9,7 +9,7 @@ const links = [
   { id: "experience", n: "02", label: "Experience" },
   { id: "projects", n: "03", label: "Projects" },
   { id: "achievements", n: "04", label: "Achievements" },
-  { id: "organization", n: "05", label: "Beyond" },
+  { id: "organization", n: "05", label: "Organization" },
 ];
 
 export default function Navbar() {

@@ -79,7 +79,7 @@ export default function Projects() {
 
         <div className="mt-32 lg:mt-48">
           <Reveal>
-            <p className="meta mb-6">More work</p>
+            <p className="meta-lg mb-6">More projects</p>
           </Reveal>
           <ul className="border-t border-line">
             {more.map((p, i) => (
