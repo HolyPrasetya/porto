@@ -45,8 +45,8 @@ export default function Navbar() {
         }`}
       >
         <nav className="wrap flex h-16 items-center justify-between" aria-label="Primary">
-          <a href="#top" className="font-display text-base font-extrabold tracking-[0.18em]">
-            HOLPRAS
+          <a href="#top" className="font-display text-lg font-extrabold tracking-tight">
+            Holy&apos;s Portfolio
           </a>
 
           <ul className="hidden items-center gap-8 lg:flex">

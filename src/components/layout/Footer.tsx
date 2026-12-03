@@ -23,7 +23,7 @@ export default function Footer() {
           </ul>
         </nav>
         <p className="meta flex items-center gap-4">
-          <span>&copy; {new Date().getFullYear()} Holpras</span>
+          <span>&copy; {new Date().getFullYear()} Holy&apos;s Portfolio</span>
           <a href="#top" className="transition-colors hover:text-fg">
             Back to top ↑
           </a>
