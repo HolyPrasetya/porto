@@ -1,0 +1,210 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import Image from "next/image";
+import { motion, useMotionTemplate, useTransform, type MotionValue } from "framer-motion";
+
+type Ripple = { x: number; y: number; r: number; a: number };
+
+/**
+ * Hero portrait. Moving the cursor over it "scratches" the graduation photo
+ * away like wiping water off glass, revealing the Taekwondo photo with
+ * expanding ripples. Scrolling turns the photo black & white and signs it.
+ */
+export default function HeroPortrait({
+  progress,
+  reduce,
+}: {
+  progress: MotionValue<number>;
+  reduce: boolean | null;
+}) {
+  const box = useRef<HTMLDivElement>(null);
+  const canvas = useRef<HTMLCanvasElement>(null);
+
+  const gray = useTransform(progress, [0.1, 0.55], [0, 1]);
+  const filter = useMotionTemplate`grayscale(${gray})`;
+  const sigClip = useTransform(progress, [0.5, 0.92], [100, 0]);
+  const sigPath = useTransform(sigClip, (v) => `inset(-5% ${v}% -5% -5%)`);
+
+  useEffect(() => {
+    const el = box.current;
+    const cv = canvas.current;
+    if (!el || !cv || reduce) return;
+    if (!window.matchMedia("(pointer: fine)").matches && !("ontouchstart" in window)) return;
+
+    const ctx = cv.getContext("2d")!;
+    const mask = document.createElement("canvas");
+    const mctx = mask.getContext("2d")!;
+    const img = new window.Image();
+    let loaded = false;
+    img.onload = () => (loaded = true);
+    img.src = "/hero-taekwondo.jpg";
+
+    let w = 0;
+    let h = 0;
+    let dpr = 1;
+    const resize = () => {
+      const r = el.getBoundingClientRect();
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = r.width;
+      h = r.height;
+      for (const c of [cv, mask]) {
+        c.width = Math.round(w * dpr);
+        c.height = Math.round(h * dpr);
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      mctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resize();
+    const ro = new ResizeObserver(resize);
+    ro.observe(el);
+
+    const ripples: Ripple[] = [];
+    let last: { x: number; y: number } | null = null;
+    let lastRipple = 0;
+    let lastMove = 0;
+    let raf = 0;
+    let running = false;
+
+    const draw = (t: number) => {
+      // Fade the scratch mask slowly, so the old photo "heals" like water settling.
+      mctx.globalCompositeOperation = "destination-out";
+      mctx.fillStyle = "rgba(0,0,0,0.012)";
+      mctx.fillRect(0, 0, w, h);
+      mctx.globalCompositeOperation = "source-over";
+
+      ctx.globalCompositeOperation = "source-over";
+      ctx.clearRect(0, 0, w, h);
+      if (loaded) {
+        // object-cover, anchored to the top (same framing as the base photo)
+        const s = Math.max(w / img.width, h / img.height);
+        const dw = img.width * s;
+        const dh = img.height * s;
+        ctx.drawImage(img, (w - dw) / 2, 0, dw, dh);
+        ctx.globalCompositeOperation = "destination-in";
+        ctx.drawImage(mask, 0, 0, w, h);
+        ctx.globalCompositeOperation = "source-over";
+      }
+
+      for (let i = ripples.length - 1; i >= 0; i--) {
+        const p = ripples[i];
+        p.r += 1.6;
+        p.a *= 0.955;
+        if (p.a < 0.02) {
+          ripples.splice(i, 1);
+          continue;
+        }
+        ctx.lineWidth = 1.6;
+        ctx.strokeStyle = `rgba(255,255,255,${p.a * 0.85})`;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.lineWidth = 1;
+        ctx.strokeStyle = `rgba(255,255,255,${p.a * 0.45})`;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r * 0.72, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      if (ripples.length === 0 && t - lastMove > 5500) {
+        mctx.clearRect(0, 0, w, h);
+        ctx.clearRect(0, 0, w, h);
+        running = false;
+        return;
+      }
+      raf = requestAnimationFrame(draw);
+    };
+    const start = () => {
+      if (!running) {
+        running = true;
+        raf = requestAnimationFrame(draw);
+      }
+    };
+
+    const stamp = (x: number, y: number, speed: number) => {
+      const R = 70 + Math.min(speed, 60) * 1.1;
+      const g = mctx.createRadialGradient(x, y, 0, x, y, R);
+      g.addColorStop(0, "rgba(255,255,255,0.9)");
+      g.addColorStop(0.6, "rgba(255,255,255,0.55)");
+      g.addColorStop(1, "rgba(255,255,255,0)");
+      mctx.fillStyle = g;
+      mctx.beginPath();
+      mctx.arc(x, y, R, 0, Math.PI * 2);
+      mctx.fill();
+    };
+
+    const onMove = (e: PointerEvent) => {
+      const r = el.getBoundingClientRect();
+      const x = e.clientX - r.left;
+      const y = e.clientY - r.top;
+      const now = performance.now();
+      lastMove = now;
+      if (last) {
+        const dx = x - last.x;
+        const dy = y - last.y;
+        const dist = Math.hypot(dx, dy);
+        const steps = Math.max(1, Math.ceil(dist / 14));
+        for (let i = 1; i <= steps; i++) {
+          stamp(last.x + (dx * i) / steps, last.y + (dy * i) / steps, dist);
+        }
+      } else {
+        stamp(x, y, 0);
+      }
+      last = { x, y };
+      if (now - lastRipple > 90) {
+        lastRipple = now;
+        ripples.push({ x, y, r: 8, a: 0.9 });
+        if (ripples.length > 14) ripples.shift();
+      }
+      start();
+    };
+    const onLeave = () => {
+      last = null;
+    };
+
+    el.addEventListener("pointermove", onMove);
+    el.addEventListener("pointerleave", onLeave);
+    return () => {
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+      el.removeEventListener("pointermove", onMove);
+      el.removeEventListener("pointerleave", onLeave);
+    };
+  }, [reduce]);
+
+  return (
+    <div
+      ref={box}
+      className="relative aspect-[4/5] overflow-hidden rounded-sm bg-[var(--border)] touch-pan-y"
+    >
+      <motion.div className="absolute inset-0" style={reduce ? undefined : { filter }}>
+        <Image
+          src="/hero-portrait.jpg"
+          alt="Portrait of Ignasius Holy Prasetya"
+          fill
+          priority
+          sizes="(min-width: 1024px) 448px, 90vw"
+          className="object-cover object-top"
+        />
+        <canvas
+          ref={canvas}
+          aria-hidden
+          className="pointer-events-none absolute inset-0 h-full w-full"
+        />
+      </motion.div>
+      {!reduce && (
+        <>
+          <div className="pointer-events-none absolute inset-0 bg-black/10" />
+          <motion.img
+            src="/holpras-signature.svg"
+            alt=""
+            aria-hidden
+            draggable={false}
+            className="pointer-events-none absolute left-[-6%] top-[34%] w-[112%] max-w-none"
+            style={{ clipPath: sigPath }}
+          />
+        </>
+      )}
+    </div>
+  );
+}

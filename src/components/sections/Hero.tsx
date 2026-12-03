@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { motion, useReducedMotion, useScroll } from "framer-motion";
+import HeroPortrait from "./HeroPortrait";
 import { TextReveal } from "@/components/motion/Reveal";
 import { CursorParallax, Magnetic } from "@/components/motion/Parallax";
 import { useBooted } from "@/hooks/useActiveSection";
@@ -14,11 +14,6 @@ export default function Hero() {
   const reduce = useReducedMotion();
   const track = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: track, offset: ["start start", "end end"] });
-  // Taekwondo photo is revealed bottom-to-top as the page scrolls (vertical only).
-  const reveal = useTransform(scrollYProgress, [0.08, 0.8], [100, 0]);
-  const clip = useTransform(reveal, (v) => `inset(${v}% 0% 0% 0%)`);
-  const capA = useTransform(scrollYProgress, [0.3, 0.5], [1, 0]);
-  const capB = useTransform(scrollYProgress, [0.5, 0.7], [0, 1]);
   const fade = (delay: number) => ({
     initial: { opacity: 0, y: reduce ? 0 : 16 },
     animate: booted ? { opacity: 1, y: 0 } : undefined,
@@ -26,7 +21,7 @@ export default function Hero() {
   });
 
   return (
-    <div ref={track} className={reduce ? "" : "h-[210svh]"}>
+    <div ref={track} className={reduce ? "" : "h-[170svh]"}>
     <section
       id="top"
       className={`relative flex min-h-[100svh] flex-col overflow-hidden pt-24 ${reduce ? "" : "sticky top-0"}`}
@@ -83,36 +78,9 @@ export default function Hero() {
         >
           <CursorParallax max={10}>
             <figure>
-              <div className="relative aspect-[4/5] overflow-hidden rounded-sm bg-[var(--border)]">
-                <Image
-                  src="/hero-portrait.jpg"
-                  alt="Portrait of Ignasius Holy Prasetya"
-                  fill
-                  priority
-                  sizes="(min-width: 1024px) 448px, 90vw"
-                  className="object-cover object-top"
-                />
-                {!reduce && (
-                  <motion.div className="absolute inset-0" style={{ clipPath: clip }}>
-                    <Image
-                      src="/hero-taekwondo.jpg"
-                      alt="Ignasius Holy Prasetya in a Taekwondo uniform"
-                      fill
-                      sizes="(min-width: 1024px) 448px, 90vw"
-                      className="object-cover object-top"
-                    />
-                  </motion.div>
-                )}
-              </div>
+              <HeroPortrait progress={scrollYProgress} reduce={reduce} />
               <figcaption className="meta mt-3 flex justify-between">
-                <span className="relative">
-                  <motion.span style={reduce ? undefined : { opacity: capA }}>Ignasius Holy Prasetya</motion.span>
-                  {!reduce && (
-                    <motion.span className="absolute left-0 top-0 whitespace-nowrap" style={{ opacity: capB }}>
-                      Taekwondo · DAN 3
-                    </motion.span>
-                  )}
-                </span>
+                <span>Ignasius Holy Prasetya</span>
                 <span>BINUS ’27</span>
               </figcaption>
             </figure>
