@@ -39,14 +39,6 @@ export default function Hero() {
             human-centered design.
           </motion.p>
 
-          <motion.p {...fade(0.7)} className="meta mt-8 flex items-center gap-3">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500/60 motion-reduce:hidden" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-600" />
-            </span>
-            Indonesia · Open to opportunities
-          </motion.p>
-
           <motion.div {...fade(0.85)} className="mt-10 flex flex-wrap items-center gap-4">
             <Magnetic>
               <a
@@ -81,12 +73,12 @@ export default function Hero() {
             <figure>
               <div className="relative aspect-[4/5] overflow-hidden rounded-sm bg-[var(--border)]">
                 <Image
-                  src="/unnamed-hero.jpg"
+                  src="/hero-portrait.jpg"
                   alt="Portrait of Ignasius Holy Prasetya"
                   fill
                   priority
                   sizes="(min-width: 1024px) 448px, 90vw"
-                  className="object-cover"
+                  className="object-cover object-top"
                 />
               </div>
               <figcaption className="meta mt-3 flex justify-between">

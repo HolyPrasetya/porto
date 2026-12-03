@@ -25,35 +25,6 @@ export type Project = {
 
 export const featured: Project[] = [
   {
-    id: "huni",
-    accent: "huni",
-    category: "Home Technology",
-    name: "Huni",
-    stack: "2D/3D Home Survey · iOS · RoomPlan",
-    role: "iOS Developer & Product Manager",
-    scope: "Team project",
-    year: "2026",
-    summary:
-      "A home survey experience combining spatial scanning and 2D/3D room visualization.",
-    description:
-      "Huni lets people survey a home by scanning rooms with RoomPlan and AR, then review them as 2D and 3D visualizations. I worked on both the product side and the iOS implementation. It is published on the App Store.",
-    highlights: [
-      "Published on the Apple App Store",
-      "2D/3D room visualization using RoomPlan and AR",
-      "Product management and iOS development",
-    ],
-    tech: ["Swift", "SwiftUI", "RoomPlan", "ARKit"],
-    image: "/images/work/Huni.png",
-    fit: "contain",
-    panel: "#f2f2f0",
-    links: [
-      {
-        label: "App Store",
-        href: "https://apps.apple.com/id/app/huni-2d-3d-home-survey/id6792491140",
-      },
-    ],
-  },
-  {
     id: "stride",
     accent: "stride",
     category: "Mobility & Connectivity",
@@ -84,6 +55,35 @@ export const featured: Project[] = [
     ],
   },
   {
+    id: "huni",
+    accent: "huni",
+    category: "Home Technology",
+    name: "Huni",
+    stack: "2D/3D Home Survey · iOS · RoomPlan",
+    role: "iOS Developer & Product Manager",
+    scope: "Team project",
+    year: "2026",
+    summary:
+      "A home survey experience combining spatial scanning and 2D/3D room visualization.",
+    description:
+      "Huni lets people survey a home by scanning rooms with RoomPlan and AR, then review them as 2D and 3D visualizations. I worked on both the product side and the iOS implementation. It is published on the App Store.",
+    highlights: [
+      "Published on the Apple App Store",
+      "2D/3D room visualization using RoomPlan and AR",
+      "Product management and iOS development",
+    ],
+    tech: ["Swift", "SwiftUI", "RoomPlan", "ARKit"],
+    image: "/images/work/Huni.png",
+    fit: "contain",
+    panel: "#f2f2f0",
+    links: [
+      {
+        label: "App Store",
+        href: "https://apps.apple.com/id/app/huni-2d-3d-home-survey/id6792491140",
+      },
+    ],
+  },
+  {
     id: "stroom",
     accent: "stroom",
     category: "Education & AR",
@@ -102,7 +102,9 @@ export const featured: Project[] = [
       "Persistent learning progress",
     ],
     tech: ["SwiftUI", "ARKit", "RealityKit", "MVVM + ECS"],
-    image: "/images/work/STROOM.jpg",
+    image: "/images/work/STROOM-preview.png",
+    fit: "contain",
+    panel: "#ece8e3",
     links: [],
   },
   {

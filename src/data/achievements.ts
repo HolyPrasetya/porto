@@ -35,14 +35,6 @@ const ordered: Achievement[] = [
     image: "/images/achievements/apicta-2025.png",
   },
   {
-    year: "2025–26",
-    title: "Adaro Foundation Scholarship",
-    distinction: "Awardee",
-    description:
-      "Selected for recognition and support for academic achievements and active involvement in student development.",
-    image: "/images/achievements/adaro.png",
-  },
-  {
     year: "2023–24",
     title: "Widia Scholarship",
     distinction: "Awardee",
@@ -65,6 +57,14 @@ const ordered: Achievement[] = [
     description:
       "Developed BAIM, a communication and learning application supporting children with Autism Spectrum Disorder (ASD).",
     image: "/images/achievements/BAIM.jpg",
+  },
+  {
+    year: "2025–26",
+    title: "Adaro Foundation Scholarship",
+    distinction: "Awardee",
+    description:
+      "Selected for recognition and support for academic achievements and active involvement in student development.",
+    image: "/images/achievements/adaro.png",
   },
   {
     year: "2025",
@@ -99,14 +99,6 @@ const ordered: Achievement[] = [
     image: "/images/achievements/binus-appreciation-day.jpg",
   },
   {
-    year: "2025",
-    title: "POMPROV Taekwondo U-74kg",
-    distinction: "Runner-Up",
-    description:
-      "Represented BINUS University Semarang at the provincial student sports week.",
-    image: "/images/achievements/pomprov.jpg",
-  },
-  {
     year: "15+ yrs",
     title: "A Taekwondo journey",
     distinction: "DAN 3 Black Belt · Kukkiwon",
@@ -117,9 +109,14 @@ const ordered: Achievement[] = [
 ];
 
 const latestYear = (y: string) => {
-  const m = y.match(/(?:19|20)\d{2}(?:[–-](\d{2}))?/g);
-  if (!m) return 0; // ongoing / no specific year goes last
-  return Math.max(...m.map((x) => parseInt(x.slice(0, 4), 10)));
+  // "2025–26" counts as 2026; no year (ongoing) goes last.
+  const ranges = [...y.matchAll(/((?:19|20)\d{2})(?:[–-](\d{2}))?/g)];
+  if (!ranges.length) return 0;
+  return Math.max(
+    ...ranges.map(([, start, end]) =>
+      end ? parseInt(start.slice(0, 2) + end, 10) : parseInt(start, 10),
+    ),
+  );
 };
 
 // Newest year first. Array.sort is stable, so the importance order above

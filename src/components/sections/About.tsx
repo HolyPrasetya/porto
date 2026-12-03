@@ -10,7 +10,6 @@ const stats = [
   { value: 2, suffix: "", decimals: 0, label: "Published papers" },
   { value: 6, suffix: "+", decimals: 0, label: "iOS projects" },
   { value: 3.6, suffix: "", decimals: 2, label: "GPA / 4.00" },
-  { value: 15, suffix: "+", decimals: 0, label: "Years of Taekwondo" },
 ];
 
 const skillGroups = [
@@ -34,7 +33,7 @@ const skillGroups = [
     ],
   },
   {
-    title: "Additional Technologies",
+    title: "Other skills",
     items: [
       "Python, C, MySQL",
       "Machine learning: CNN, DINO-ViT, Grad-CAM++",
@@ -44,6 +43,9 @@ const skillGroups = [
     ],
   },
 ];
+
+// Hidden for now; flip to true to show the soft skills line again.
+const SHOW_SOFT_SKILLS = false;
 
 const soft = [
   "Leadership",
@@ -139,7 +141,7 @@ export default function About() {
               </p>
             </Reveal>
 
-            <dl className="mt-16 grid grid-cols-2 gap-x-6 gap-y-10 border-t border-line pt-10 sm:grid-cols-4">
+            <dl className="mt-16 grid grid-cols-2 gap-x-6 gap-y-10 border-t border-line pt-10 sm:grid-cols-3">
               {stats.map((s) => (
                 <div key={s.label} className="flex flex-col">
                   <dt className="meta order-2 mt-2">{s.label}</dt>
@@ -185,10 +187,12 @@ export default function About() {
               </div>
             </div>
 
+            {SHOW_SOFT_SKILLS && (
             <div className="mt-16">
               <p className="meta mb-4">Soft skills</p>
               <p className="text-lg leading-relaxed">{soft.join("  ·  ")}</p>
             </div>
+            )}
 
             <div className="mt-16">
               <p className="meta mb-5">Tools & software, most used first</p>
