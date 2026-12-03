@@ -22,7 +22,7 @@ export default function Hero() {
       <div className="wrap grid flex-1 items-center gap-12 pb-20 lg:grid-cols-12">
         <div className="lg:col-span-7">
           <motion.p {...fade(0.05)} className="meta mb-8">
-            Junior iOS Developer · Product Thinker · Designer
+            Junior iOS Developer · Product Manager & Designer
           </motion.p>
 
           <TextReveal

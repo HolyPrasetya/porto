@@ -11,7 +11,7 @@ const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", displa
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "Holy's Portfolio — iOS Developer · Product Thinker · Designer",
+  title: "Holy's Portfolio — iOS Developer · Product Manager & Designer",
   description:
     "Building meaningful digital products through iOS engineering, product thinking, and human-centered design.",
 };
