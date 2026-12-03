@@ -65,11 +65,12 @@ export default function HeroPortrait({
     let lastMove = 0;
     let raf = 0;
     let running = false;
+    let hovering = false;
 
     const draw = (t: number) => {
       // Fade the scratch mask slowly, so the old photo "heals" like water settling.
       mctx.globalCompositeOperation = "destination-out";
-      mctx.fillStyle = "rgba(0,0,0,0.012)";
+      mctx.fillStyle = `rgba(0,0,0,${hovering ? 0.03 : 0.14})`;
       mctx.fillRect(0, 0, w, h);
       mctx.globalCompositeOperation = "source-over";
 
@@ -106,7 +107,7 @@ export default function HeroPortrait({
         ctx.stroke();
       }
 
-      if (ripples.length === 0 && t - lastMove > 5500) {
+      if (ripples.length === 0 && t - lastMove > (hovering ? 4000 : 900)) {
         mctx.clearRect(0, 0, w, h);
         ctx.clearRect(0, 0, w, h);
         running = false;
@@ -139,6 +140,7 @@ export default function HeroPortrait({
       const y = e.clientY - r.top;
       const now = performance.now();
       lastMove = now;
+      hovering = true;
       if (last) {
         const dx = x - last.x;
         const dy = y - last.y;
@@ -160,6 +162,9 @@ export default function HeroPortrait({
     };
     const onLeave = () => {
       last = null;
+      hovering = false;
+      lastMove = performance.now();
+      start();
     };
 
     el.addEventListener("pointermove", onMove);
