@@ -43,7 +43,9 @@ export const featured: Project[] = [
       "Product management and iOS development",
     ],
     tech: ["Swift", "SwiftUI", "RoomPlan", "ARKit"],
-    image: "/images/work/HuniAppStore.png",
+    image: "/images/work/Huni.png",
+    fit: "contain",
+    panel: "#f2f2f0",
     links: [
       {
         label: "App Store",
