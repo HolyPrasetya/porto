@@ -18,7 +18,7 @@ export const dimensions = [
 export const timeline: TimelineEntry[] = [
   {
     id: "ada",
-    period: "Mar 2026 — Present",
+    period: "Mar 2026 — Dec 2026",
     title: "Junior iOS Developer",
     org: "Apple Developer Academy @ BINUS, Tangerang",
     current: true,

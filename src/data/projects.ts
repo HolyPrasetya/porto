@@ -12,6 +12,10 @@ export type Project = {
   summary: string;
   description: string;
   highlights: string[];
+  /** "What I did": my own contribution, one entry per area of work */
+  did?: { area: string; text: string }[];
+  /** headline numbers shown big in the detail view */
+  metrics?: { label: string; from: string; to: string }[];
   tech: string[];
   image: string;
   /** "contain" shows the full image on a coloured panel instead of cropping */
@@ -36,13 +40,27 @@ export const featured: Project[] = [
     summary:
       "A connected riding experience built around group navigation and rider communication.",
     description:
-      "STRIDE is a touring app for riding groups with real-time rider position tracking, shared navigation, voice communication, and crash detection. I designed the UI/UX and built core iOS features, including offline communication over Wi-Fi Aware. It is published on the App Store.",
+      "STRIDE is a touring app for riding groups with real-time rider tracking, shared navigation, voice communication, and crash detection. I worked as Tech Engineer and UI/UX Designer, and it is published on the App Store.",
     highlights: [
       "Real-time rider tracking and shared navigation",
       "Voice communication and crash detection",
       "Offline communication with Wi-Fi Aware",
     ],
     tech: ["Swift", "Go", "MapKit", "App Intents", "WebRTC", "Wi-Fi Aware"],
+    did: [
+      {
+        area: "Technical research",
+        text: "Researched and evaluated APIs and communication technologies, including Wi-Fi Aware, to make offline communication between riders possible.",
+      },
+      {
+        area: "UI/UX design",
+        text: "Designed the interfaces and end-to-end user flows for motorcycle touring, prioritizing visibility, accessibility, and usability under direct sunlight.",
+      },
+      {
+        area: "Quality assurance",
+        text: "Ran usability and performance tests to find battery optimization opportunities and keep the app reliable on long tours.",
+      },
+    ],
     image: "/images/work/Stride.png",
     fit: "contain",
     panel: "#0b1220",
@@ -66,13 +84,27 @@ export const featured: Project[] = [
     summary:
       "A home survey experience combining spatial scanning and 2D/3D room visualization.",
     description:
-      "Huni lets people survey a home by scanning rooms with RoomPlan and AR, then review them as 2D and 3D visualizations. I worked on both the product side and the iOS implementation. It is published on the App Store.",
+      "Huni lets people survey a home by scanning rooms with RoomPlan and LiDAR, then review them as 2D and 3D floor plans. I served as both iOS Developer and Product Manager, from the first conversations with industry experts to the App Store launch.",
     highlights: [
       "Published on the Apple App Store",
       "2D/3D room visualization using RoomPlan and AR",
       "Product management and iOS development",
     ],
-    tech: ["Swift", "SwiftUI", "RoomPlan", "ARKit"],
+    tech: ["Swift", "SwiftUI", "RoomPlan", "LiDAR", "ARKit"],
+    did: [
+      {
+        area: "Product discovery",
+        text: "Started the product from conversations with property industry experts, looking for real market opportunities, then translated what I learned into MVP requirements.",
+      },
+      {
+        area: "iOS development",
+        text: "Integrated Apple's RoomPlan API and LiDAR to generate accurate, customizable 2D/3D floor plans, and contributed to building and launching Huni's MVP V1 on the App Store.",
+      },
+      {
+        area: "Product roadmapping",
+        text: "Wrote the post-launch roadmap: documented improvement opportunities and prioritized the enhancements planned for early 2027.",
+      },
+    ],
     image: "/images/work/Huni.png",
     fit: "contain",
     panel: "#f2f2f0",
@@ -95,13 +127,27 @@ export const featured: Project[] = [
     summary:
       "An AR learning app that teaches kids electricity through car lighting systems.",
     description:
-      "Built in collaboration with CK Education, STROOM teaches electricity concepts through an interactive car-repair experience. As Tech Lead I set the technical direction and architecture (SwiftUI, ARKit, RealityKit, hybrid MVVM + ECS).",
+      "Built in collaboration with CK Education, STROOM teaches electricity concepts through an interactive car-repair experience in AR. I was Tech Lead.",
     highlights: [
       "Core AR interactions and circuit building/validation",
       "Real-time lighting simulation",
       "Persistent learning progress",
     ],
     tech: ["SwiftUI", "ARKit", "RealityKit", "MVVM + ECS"],
+    did: [
+      {
+        area: "Technical leadership",
+        text: "Led the development of an interactive 3D electricity app with CK Education, setting the architecture and direction across SwiftUI, ARKit, and RealityKit.",
+      },
+      {
+        area: "Performance optimization",
+        text: "Profiled AR rendering and resource use with Xcode Instruments, then moved the app to an MVVM + ECS architecture, cutting CPU usage and memory consumption sharply.",
+      },
+    ],
+    metrics: [
+      { label: "CPU usage", from: "280%+", to: "80–100%" },
+      { label: "Memory", from: "~1.5 GB", to: "600–800 MB" },
+    ],
     image: "/images/work/STROOM-preview.png",
     fit: "contain",
     panel: "#ece8e3",
@@ -126,6 +172,20 @@ export const featured: Project[] = [
       "Room ID and QR-code pairing",
     ],
     tech: ["Multipeer Connectivity", "SwiftUI", "PRD"],
+    did: [
+      {
+        area: "Product requirements",
+        text: "Wrote the PRD and built the MVP demo, translating the Taekwondo judging workflow into software.",
+      },
+      {
+        area: "Multi-device design",
+        text: "Shaped the product around a Mac operator interface and three iPhone judge consoles connected with Multipeer Connectivity.",
+      },
+      {
+        area: "Pairing flow",
+        text: "Defined how devices join a match: Room ID and QR-code pairing.",
+      },
+    ],
     image: "/images/work/SiJak.png",
     fit: "contain",
     panel: "#2a1250",
@@ -148,6 +208,16 @@ export const more: Project[] = [
       "A social wellness platform connecting people through group video calls and real-time interaction, using MVVM with Agora and Firebase.",
     highlights: ["Group real-time video communication", "User authentication with Firebase"],
     tech: ["SwiftUI", "Agora", "Firebase", "MVVM"],
+    did: [
+      {
+        area: "Technical leadership",
+        text: "Led the development of a social wellness platform with real-time video communication and group management.",
+      },
+      {
+        area: "Backend integration",
+        text: "Integrated Agora for real-time video calls and shared video streaming, and implemented Firebase Authentication for sign-in.",
+      },
+    ],
     image: "/images/work/Soulace.png",
     position: "object-top",
     links: [],
@@ -166,6 +236,12 @@ export const more: Project[] = [
       "A guided yoga and stretching concept that helps users relieve body tension. I designed the complete user flow, from body-tension mapping to session playback and completion feedback.",
     highlights: ["Complete user flow design", "Session playback and completion feedback"],
     tech: ["Figma", "UI/UX"],
+    did: [
+      {
+        area: "UI/UX design",
+        text: "Designed the complete user flow: body-tension mapping, guided session playback, and completion feedback.",
+      },
+    ],
     image: "/images/work/SoulaceAltVer.png",
     position: "object-top",
     links: [],
@@ -184,6 +260,12 @@ export const more: Project[] = [
       "A multiplayer interactive game focused on collaboration and real-time gameplay between two players, developed independently.",
     highlights: ["Independently developed", "Real-time player experience"],
     tech: ["Swift", "Multiplayer"],
+    did: [
+      {
+        area: "End-to-end development",
+        text: "Independently built a collaborative two-player game with real-time, offline multiplayer gameplay.",
+      },
+    ],
     image: "/images/work/SyncOrSink.png",
     position: "object-top",
     links: [],

@@ -104,15 +104,51 @@ export default function ProjectDetail({
               <div className="md:col-span-7">
                 <p className="body-copy">{project.description}</p>
 
-                <p className="meta mb-3 mt-10">Highlights</p>
-                <ul className="space-y-2">
-                  {project.highlights.map((h) => (
-                    <li key={h} className="flex gap-3">
-                      <span aria-hidden className="ax ink">—</span>
-                      {h}
-                    </li>
-                  ))}
-                </ul>
+                {project.metrics && (
+                  <dl className="mt-10 grid gap-6 border-y border-line py-8 sm:grid-cols-2">
+                    {project.metrics.map((m) => (
+                      <div key={m.label}>
+                        <dt className="meta">{m.label}</dt>
+                        <dd className="mt-2 flex flex-wrap items-baseline gap-x-3">
+                          <span className="font-display text-lg text-muted line-through decoration-1">{m.from}</span>
+                          <span aria-label="reduced to" className="ax ink">→</span>
+                          <span className="display text-3xl sm:text-4xl">{m.to}</span>
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
+
+                {project.did && (
+                  <>
+                    <p className="meta-lg mb-2 mt-10">What I did</p>
+                    <ol className="border-t border-line">
+                      {project.did.map((d, i) => (
+                        <li key={d.area} className="grid gap-x-6 gap-y-1 border-b border-line py-5 sm:grid-cols-[2.5rem_1fr]">
+                          <span className="meta pt-0.5">{String(i + 1).padStart(2, "0")}</span>
+                          <div>
+                            <p className="font-display text-lg font-bold">{d.area}</p>
+                            <p className="body-copy mt-1 text-[0.95rem]">{d.text}</p>
+                          </div>
+                        </li>
+                      ))}
+                    </ol>
+                  </>
+                )}
+
+                {!project.did && (
+                  <>
+                    <p className="meta-lg mb-3 mt-10">Highlights</p>
+                    <ul className="space-y-2">
+                      {project.highlights.map((h) => (
+                        <li key={h} className="flex gap-3">
+                          <span aria-hidden className="ax ink">—</span>
+                          {h}
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                )}
 
                 <p className="meta mb-3 mt-10">Tech stack</p>
                 <p className="font-mono text-sm leading-relaxed">{project.tech.join("  /  ")}</p>

@@ -11,7 +11,7 @@ export type Achievement = {
 const ordered: Achievement[] = [
   {
     year: "2026",
-    title: "ICORIS 2026",
+    title: "8th ICORIS 2026",
     distinction: "Published — IEEE Xplore",
     description:
       "Alzheimer’s Disease Stage Classification from MRI Scans Using DINO-ViT and Grad-CAM++ on the OASIS Dataset.",
@@ -39,7 +39,7 @@ const ordered: Achievement[] = [
     title: "Widia Scholarship",
     distinction: "Awardee",
     description:
-      "My first scholarship at BINUS, awarded for the 2023–2024 academic year.",
+      "A merit-based tuition scholarship awarded for achievements in national and international non-academic competitions (2023–2024).",
     image: "/images/achievements/widia.jpeg",
   },
   {
@@ -63,7 +63,7 @@ const ordered: Achievement[] = [
     title: "Adaro Foundation Scholarship",
     distinction: "Awardee",
     description:
-      "Selected for recognition and support for academic achievements and active involvement in student development.",
+      "A competitive scholarship recognizing academic standing (GPA ≥ 3.00) and organizational involvement.",
     image: "/images/achievements/adaro.png",
   },
   {
