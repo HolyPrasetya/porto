@@ -173,37 +173,39 @@ export default function HeroPortrait({
   }, [reduce]);
 
   return (
-    <div
-      ref={box}
-      className="relative aspect-[4/5] overflow-hidden rounded-sm bg-[var(--border)] touch-pan-y"
-    >
-      <motion.div className="absolute inset-0" style={reduce ? undefined : { filter }}>
-        <Image
-          src="/hero-portrait.jpg"
-          alt="Portrait of Ignasius Holy Prasetya"
-          fill
-          priority
-          sizes="(min-width: 1024px) 448px, 90vw"
-          className="object-cover object-top"
-        />
-        <canvas
-          ref={canvas}
-          aria-hidden
-          className="pointer-events-none absolute inset-0 h-full w-full"
-        />
-      </motion.div>
-      {!reduce && (
-        <>
-          <div className="pointer-events-none absolute inset-0 bg-black/10" />
-          <motion.img
-            src="/holpras-signature.svg"
-            alt=""
-            aria-hidden
-            draggable={false}
-            className="pointer-events-none absolute left-[-6%] top-[34%] w-[112%] max-w-none"
-            style={{ clipPath: sigPath }}
+    <div className="relative">
+      <div
+        ref={box}
+        className="relative aspect-[4/5] overflow-hidden rounded-sm bg-[var(--border)] touch-pan-y"
+      >
+        <motion.div className="absolute inset-0" style={reduce ? undefined : { filter }}>
+          <Image
+            src="/hero-portrait.jpg"
+            alt="Portrait of Ignasius Holy Prasetya"
+            fill
+            priority
+            sizes="(min-width: 1024px) 448px, 90vw"
+            className="object-cover object-top"
           />
-        </>
+          <canvas
+            ref={canvas}
+            aria-hidden
+            className="pointer-events-none absolute inset-0 h-full w-full"
+          />
+        </motion.div>
+        {!reduce && <div className="pointer-events-none absolute inset-0 bg-black/10" />}
+      </div>
+      {/* Signature sits on the whole composition: overlaps the portrait's bottom-right
+          corner and runs onto the page background beside/below it. */}
+      {!reduce && (
+        <motion.img
+          src="/holpras-signature.svg"
+          alt=""
+          aria-hidden
+          draggable={false}
+          className="pointer-events-none absolute -bottom-[13%] -right-[4%] lg:-right-[8%] z-10 w-[80%] max-w-none drop-shadow-[0_1px_0_rgba(23,23,23,0.35)]"
+          style={{ clipPath: sigPath }}
+        />
       )}
     </div>
   );

@@ -79,7 +79,7 @@ export default function Hero() {
           <CursorParallax max={10}>
             <figure>
               <HeroPortrait progress={scrollYProgress} reduce={reduce} />
-              <figcaption className="meta mt-3 flex justify-between">
+              <figcaption className="meta mt-16 flex justify-between">
                 <span>Ignasius Holy Prasetya</span>
                 <span>BINUS ’27</span>
               </figcaption>
