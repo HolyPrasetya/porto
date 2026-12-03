@@ -79,10 +79,6 @@ export default function Contact() {
             <span role="status" aria-live="polite" className="sr-only">
               {copied ? "Email address copied to clipboard" : ""}
             </span>
-            <p className="meta flex items-center gap-3">
-              <span className="h-2 w-2 rounded-full bg-emerald-600" />
-              Open to opportunities
-            </p>
           </div>
         </Reveal>
 
