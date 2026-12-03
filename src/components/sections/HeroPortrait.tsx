@@ -34,7 +34,15 @@ export default function HeroPortrait({
 
     const ctx = cv.getContext("2d")!;
     const mask = document.createElement("canvas");
-    const mctx = mask.getContext("2d")!;
+    const mctx = mask.getContext("2d", { willReadFrequently: true })!;
+    // Mask lives at 1/2 resolution: blobs merge like metaballs once thresholded.
+    const K = 0.5;
+    const thr = document.createElement("canvas");
+    const thrCtx = thr.getContext("2d")!;
+    const rimCv = document.createElement("canvas");
+    const rimCtx = rimCv.getContext("2d")!;
+    let thrData: ImageData;
+    let rimData: ImageData;
     const img = new window.Image();
     let loaded = false;
     img.onload = () => (loaded = true);
@@ -48,12 +56,18 @@ export default function HeroPortrait({
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       w = r.width;
       h = r.height;
-      for (const c of [cv, mask]) {
-        c.width = Math.round(w * dpr);
-        c.height = Math.round(h * dpr);
+      cv.width = Math.round(w * dpr);
+      cv.height = Math.round(h * dpr);
+      const mw = Math.max(2, Math.round(w * K));
+      const mh = Math.max(2, Math.round(h * K));
+      for (const c of [mask, thr, rimCv]) {
+        c.width = mw;
+        c.height = mh;
       }
+      thrData = thrCtx.createImageData(mw, mh);
+      rimData = rimCtx.createImageData(mw, mh);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      mctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      mctx.setTransform(K, 0, 0, K, 0, 0);
     };
     resize();
     const ro = new ResizeObserver(resize);
@@ -70,7 +84,7 @@ export default function HeroPortrait({
     const draw = (t: number) => {
       // Fade the scratch mask slowly, so the old photo "heals" like water settling.
       mctx.globalCompositeOperation = "destination-out";
-      mctx.fillStyle = `rgba(0,0,0,${hovering ? 0.02 : 0.05})`;
+      mctx.fillStyle = `rgba(0,0,0,${hovering ? 0.012 : 0.04})`;
       mctx.fillRect(0, 0, w, h);
       mctx.globalCompositeOperation = "source-over";
 
@@ -82,9 +96,29 @@ export default function HeroPortrait({
         const dw = img.width * s;
         const dh = img.height * s;
         ctx.drawImage(img, (w - dw) / 2, 0, dw, dh);
+        // Threshold the soft mask -> liquid blobs with a smooth edge + glassy rim.
+        const src = mctx.getImageData(0, 0, mask.width, mask.height).data;
+        const o = thrData.data;
+        const rm = rimData.data;
+        for (let i = 0; i < src.length; i += 4) {
+          const a = src[i + 3] / 255;
+          let v = (a - 0.36) / 0.14;
+          v = v < 0 ? 0 : v > 1 ? 1 : v;
+          v = v * v * (3 - 2 * v);
+          const rim = Math.max(0, 1 - Math.abs(a - 0.43) / 0.07);
+          o[i] = o[i + 1] = o[i + 2] = 255;
+          o[i + 3] = v * 255;
+          rm[i] = rm[i + 1] = rm[i + 2] = 255;
+          rm[i + 3] = rim * 150;
+        }
+        thrCtx.putImageData(thrData, 0, 0);
+        rimCtx.putImageData(rimData, 0, 0);
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = "high";
         ctx.globalCompositeOperation = "destination-in";
-        ctx.drawImage(mask, 0, 0, w, h);
+        ctx.drawImage(thr, 0, 0, w, h);
         ctx.globalCompositeOperation = "source-over";
+        ctx.drawImage(rimCv, 0, 0, w, h);
       }
 
       for (let i = ripples.length - 1; i >= 0; i--) {
@@ -123,7 +157,7 @@ export default function HeroPortrait({
     };
 
     const stamp = (x: number, y: number, speed: number) => {
-      const R = 70 + Math.min(speed, 60) * 1.1;
+      const R = (80 + Math.min(speed, 60) * 1.2) * (1 + 0.12 * Math.sin(performance.now() / 110));
       const g = mctx.createRadialGradient(x, y, 0, x, y, R);
       g.addColorStop(0, "rgba(255,255,255,0.9)");
       g.addColorStop(0.6, "rgba(255,255,255,0.55)");
