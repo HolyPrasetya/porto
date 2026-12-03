@@ -5,6 +5,7 @@
   --fg: #171717;
   --muted: #66665f;
   --accent: #6c8f87;
+  --lime: #d7ff3a;
   --border: rgba(20, 20, 20, 0.12);
   --ink: color-mix(in srgb, var(--accent) 58%, #000); /* accent usable as text (AA on --bg) */
 
@@ -31,6 +32,7 @@
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --font-serif: var(--font-serif), Georgia, serif;
 }
 
 html {
@@ -88,6 +90,7 @@ body {
   transition: color 500ms ease, background-color 500ms ease, border-color 500ms ease, box-shadow 500ms ease;
 }
 .ink { color: var(--ink); }
+.serif-i { font-family: var(--font-serif); font-style: italic; font-weight: 400; letter-spacing: -0.02em; }
 .bg-accent-solid { background: var(--accent); }
 
 /* Hero ambient background (transform/opacity only, very slow) */

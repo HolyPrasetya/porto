@@ -27,7 +27,7 @@ function Entry({ entry }: { entry: TimelineEntry }) {
         aria-hidden
         className={`ax absolute left-0 top-2 h-3 w-3 -translate-x-[5.5px] rounded-full border-2 transition-all duration-500 ${
           strong
-            ? "scale-125 border-[var(--accent)] bg-[var(--accent)]"
+            ? "scale-125 border-[var(--fg)] bg-[var(--lime)]"
             : "border-[var(--fg)]/30 bg-[var(--bg)]"
         }`}
       />
@@ -40,7 +40,7 @@ function Entry({ entry }: { entry: TimelineEntry }) {
         <div className="md:col-span-3">
           <p className="meta">{entry.period}</p>
           {entry.current && (
-            <p className="ax mt-3 inline-flex rounded-full bg-[var(--accent)]/20 px-3 py-1 text-xs font-medium ink">
+            <p className="ax mt-3 inline-flex rounded-full bg-[var(--lime)] px-3 py-1 text-xs font-semibold ink">
               Current role
             </p>
           )}
@@ -114,7 +114,7 @@ export default function Experience() {
         <SectionHeader n="02" label="Experience" title="From problem discovery to shipped product." />
         <div className="relative mt-20">
           <div aria-hidden className="absolute bottom-0 left-0 top-0 w-px bg-line">
-            <motion.div style={{ scaleY }} className="ax h-full w-px origin-top bg-[var(--accent)]" />
+            <motion.div style={{ scaleY }} className="ax h-full w-px origin-top bg-[var(--fg)]" />
           </div>
           <ol ref={ref}>
             {timeline.map((e) => (

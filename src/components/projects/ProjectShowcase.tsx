@@ -90,7 +90,7 @@ export default function ProjectShowcase({
               href={appStore.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="group/a inline-flex items-center gap-2 rounded-full bg-[var(--fg)] px-5 py-2.5 text-sm font-medium text-[var(--bg)] transition-opacity hover:opacity-85"
+              className="group/a inline-flex items-center gap-2 rounded-full bg-[var(--lime)] px-5 py-2.5 text-sm font-semibold text-[var(--fg)] transition-colors hover:bg-[var(--fg)] hover:text-[var(--lime)]"
             >
               App Store
               <span className="transition-transform duration-300 group-hover/a:-translate-y-0.5 group-hover/a:translate-x-0.5">↗</span>

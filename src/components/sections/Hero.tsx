@@ -32,14 +32,17 @@ export default function Hero() {
             Junior iOS Developer · Product Manager & Designer
           </motion.p>
 
-          <TextReveal
-            as="h1"
-            text="Holy's Portfolio."
-            play={booted}
-            delay={0.1}
-            stagger={0.09}
-            className="display text-[clamp(3.6rem,11.5vw,10.5rem)]"
-          />
+          <h1 className="display text-[clamp(3.6rem,11.5vw,10.5rem)] leading-[0.9]">
+            <TextReveal as="span" text="Holy's" play={booted} delay={0.1} stagger={0.09} className="block" />
+            <TextReveal
+              as="span"
+              text="Portfolio."
+              play={booted}
+              delay={0.25}
+              stagger={0.09}
+              className="serif-i block text-[1.04em] -mt-[0.04em]"
+            />
+          </h1>
 
           <motion.p {...fade(0.55)} className="body-copy mt-8 text-lg">
             Building meaningful digital products through iOS engineering, product thinking, and
@@ -50,7 +53,7 @@ export default function Hero() {
             <Magnetic>
               <a
                 href="#projects"
-                className="group inline-flex items-center gap-2 rounded-full bg-[var(--fg)] px-6 py-3.5 text-sm font-medium text-[var(--bg)] transition-opacity hover:opacity-85"
+                className="group inline-flex items-center gap-2 rounded-full bg-[var(--lime)] px-6 py-3.5 text-sm font-semibold text-[var(--fg)] transition-colors hover:bg-[var(--fg)] hover:text-[var(--lime)]"
               >
                 Explore work
                 <span className="inline-block transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5">

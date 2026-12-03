@@ -63,7 +63,7 @@ export default function Contact() {
             <Magnetic>
               <a
                 href={`mailto:${EMAIL}`}
-                className="group inline-flex items-center gap-2 rounded-full bg-[var(--fg)] px-7 py-4 font-medium text-[var(--bg)] transition-opacity hover:opacity-85"
+                className="group inline-flex items-center gap-2 rounded-full bg-[var(--lime)] px-7 py-4 font-semibold text-[var(--fg)] transition-colors hover:bg-[var(--fg)] hover:text-[var(--lime)]"
               >
                 Get in touch
                 <span className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">↗</span>
