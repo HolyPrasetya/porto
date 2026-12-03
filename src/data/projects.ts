@@ -64,7 +64,6 @@ export const featured: Project[] = [
     image: "/images/work/Stride.png",
     fit: "contain",
     panel: "#0b1220",
-    lowRes: true,
     links: [
       {
         label: "App Store",

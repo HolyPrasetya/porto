@@ -100,7 +100,7 @@ const ordered: Achievement[] = [
   },
   {
     year: "15+ yrs",
-    title: "A Taekwondo journey",
+    title: "30+ National Taekwondo Competitions",
     distinction: "DAN 3 Black Belt · Kukkiwon",
     description:
       "Practicing since early childhood: 30+ national competitions, shaping me as an athlete, mentor, and coach.",
