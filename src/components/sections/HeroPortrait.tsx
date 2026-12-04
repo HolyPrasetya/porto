@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { motion, useMotionTemplate, useTransform, type MotionValue } from "framer-motion";
+import { motion, useMotionTemplate, useMotionValueEvent, useTransform, type MotionValue } from "framer-motion";
+import SignatureWrite from "./SignatureWrite";
 
 type Ripple = { x: number; y: number; r: number; a: number };
 
@@ -23,8 +24,8 @@ export default function HeroPortrait({
 
   const gray = useTransform(progress, [0.1, 0.55], [0, 1]);
   const filter = useMotionTemplate`grayscale(${gray})`;
-  const sigClip = useTransform(progress, [0.5, 0.92], [100, 0]);
-  const sigPath = useTransform(sigClip, (v) => `inset(-5% ${v}% -5% -5%)`);
+  const [signed, setSigned] = useState(false);
+  useMotionValueEvent(progress, "change", (v) => setSigned(v > 0.48));
 
   useEffect(() => {
     const el = box.current;
@@ -203,13 +204,9 @@ export default function HeroPortrait({
       {/* Signature sits on the whole composition: overlaps the portrait's bottom-right
           corner and runs onto the page background beside/below it. */}
       {!reduce && (
-        <motion.img
-          src="/holpras-signature.svg"
-          alt=""
-          aria-hidden
-          draggable={false}
-          className="pointer-events-none absolute -bottom-[13%] -right-[4%] lg:-right-[8%] z-10 w-[80%] max-w-none drop-shadow-[0_1px_0_rgba(23,23,23,0.35)]"
-          style={{ clipPath: sigPath }}
+        <SignatureWrite
+          signed={signed}
+          className="pointer-events-none absolute -bottom-[13%] -right-[4%] z-10 h-auto w-[80%] max-w-none drop-shadow-[0_1px_0_rgba(23,23,23,0.35)] lg:-right-[8%]"
         />
       )}
     </div>
